@@ -85,6 +85,10 @@ public class RuntimeSettingsService {
 	return new ConcurrentHashMap<String, String>(agentModelOverrides);
     }
 
+    public Map<String, String> getModelRouting() {
+	return config.getModelRouting();
+    }
+
     public void setAgentModelOverride(String agentName, String model) {
 	if (agentName == null || agentName.isBlank()) {
 	    return;

@@ -174,6 +174,11 @@ public final class SimulationController {
 	ctx.json(service.getModels());
     }
 
+    @Get("/routing")
+    public void getRouting(Context ctx) {
+	ctx.json(service.getRouting());
+    }
+
     @Post("/models/default")
     public void setDefaultModel(Context ctx) {
 	SetDefaultModelRequest request = ctx.bodyAsClass(SetDefaultModelRequest.class);

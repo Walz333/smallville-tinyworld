@@ -2,6 +2,7 @@ import { Text, Title } from '@tremor/react';
 import { getModels, getWorldSnapshot } from '../../lib/smallville';
 import SimulationControls from '../simulation-controls';
 import StatusCard from '../status-card';
+import RoutingPanel from './routing-panel';
 import WorldConsole from './world-console';
 
 export default async function WorldPage() {
@@ -16,6 +17,7 @@ export default async function WorldPage() {
       </Text>
       <StatusCard />
       <SimulationControls />
+      <RoutingPanel />
       <WorldConsole initialSnapshot={snapshot} initialModels={models} />
     </main>
   );

@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -293,6 +294,20 @@ public class SimulationService {
 	response.setAgentModelOverrides(runtimeSettings.getAgentModelOverrides());
 	response.setAskShadowBridge(buildAskShadowBridgeResponse());
 	return response;
+    }
+
+    public Map<String, Object> getRouting() {
+	Map<String, Object> result = new LinkedHashMap<>();
+	result.put("defaultModel", runtimeSettings.getDefaultModel());
+	result.put("aspectRouting", runtimeSettings.getModelRouting());
+	Map<String, String> effectiveModels = new LinkedHashMap<>();
+	for (var agent : world.getAgents()) {
+	    String name = agent.getFullName();
+	    effectiveModels.put(name, runtimeSettings.resolveModel(name, null));
+	}
+	result.put("agentEffectiveModels", effectiveModels);
+	result.put("agentOverrides", runtimeSettings.getAgentModelOverrides());
+	return result;
     }
 
     private ModelsResponse.AskShadowBridgeResponse buildAskShadowBridgeResponse() {

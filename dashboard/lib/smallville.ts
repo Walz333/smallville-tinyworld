@@ -111,6 +111,13 @@ export interface SmallvilleModelsResponse {
   agentModelOverrides: Record<string, string>;
 }
 
+export interface SmallvilleRoutingResponse {
+  defaultModel: string;
+  aspectRouting: Record<string, string>;
+  agentEffectiveModels: Record<string, string>;
+  agentOverrides: Record<string, string>;
+}
+
 export interface SmallvilleAgentImportPreview {
   name: string;
   location: string;
@@ -316,6 +323,22 @@ export async function getModels() {
   } catch (error) {
     console.error('Error fetching models:', error);
     return defaultModelsResponse;
+  }
+}
+
+const defaultRoutingResponse: SmallvilleRoutingResponse = {
+  defaultModel: '',
+  aspectRouting: {},
+  agentEffectiveModels: {},
+  agentOverrides: {}
+};
+
+export async function getRouting() {
+  try {
+    return await requestJson<SmallvilleRoutingResponse>('/routing');
+  } catch (error) {
+    console.error('Error fetching routing:', error);
+    return defaultRoutingResponse;
   }
 }
 
