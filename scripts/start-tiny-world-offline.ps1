@@ -75,7 +75,12 @@ Write-Host "Offline tiny-world config root: $configRoot"
 
 Push-Location $runtimeRoot
 try {
-  & $toolchain.Java '-jar' $jarPath.FullName '--port' $Port '--config-root' $configRoot
+  & $toolchain.Java '-jar' $jarPath.FullName `
+    '--port' $Port `
+    '--scenario-id' 'tiny-world' `
+    '--config-root' $configRoot `
+    '--runtime-root' $runtimeRoot `
+    '--governance-mode' 'local'
 }
 finally {
   Pop-Location

@@ -33,7 +33,7 @@ public class Smallville {
 
 	Settings.setApiKey(key);
 
-	loadConfig();
+	loadConfig(options);
 	Updater.checkLatestVersion();
 	
 	LOG.info("Starting server...");
@@ -54,7 +54,8 @@ public class Smallville {
 	return result;
     }
 
-    private static void loadConfig() {
+    private static void loadConfig(CommandLineArgs options) {
+	SmallvilleConfig.configureBootstrap(options);
 	SmallvilleConfig.getConfig();
 	SmallvilleConfig.getPrompts();
     }

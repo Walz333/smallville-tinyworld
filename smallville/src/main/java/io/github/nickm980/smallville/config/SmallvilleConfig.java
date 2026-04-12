@@ -22,6 +22,7 @@ import io.github.nickm980.smallville.config.prompts.Prompts;
 public class SmallvilleConfig {
     private static Prompts prompts;
     private static GeneralConfig config;
+    private static BootstrapContext bootstrapContext = BootstrapContext.defaults();
     private static final Logger LOG = LoggerFactory.getLogger(SmallvilleConfig.class);
 
     private SmallvilleConfig() {
@@ -46,13 +47,34 @@ public class SmallvilleConfig {
 	return config;
     }
 
+    public static synchronized void configureBootstrap(CommandLineArgs args) {
+	configureBootstrap(BootstrapContext.fromCommandLine(args));
+    }
+
+    public static synchronized void configureBootstrap(BootstrapContext context) {
+	bootstrapContext = context == null ? BootstrapContext.defaults() : context;
+	config = null;
+	prompts = null;
+    }
+
+    public static synchronized void resetBootstrap() {
+	configureBootstrap(BootstrapContext.defaults());
+    }
+
+    public static BootstrapContext getBootstrapContext() {
+	return bootstrapContext;
+    }
+
     private static InputStream loadInputStream(String path) {
 	List<Path> candidates = new ArrayList<Path>();
+	if (bootstrapContext.getConfigRoot() != null) {
+	    candidates.add(bootstrapContext.getConfigRoot().resolve(path));
+	}
+
 	candidates.add(Paths.get(path));
 
-	if (isDefaultScenarioPath(path)) {
-	    candidates.add(Paths.get("scenarios", "two-house-garden-v1", path));
-	    candidates.add(Paths.get("..", "scenarios", "two-house-garden-v1", path));
+	if (isScenarioBootstrapFile(path)) {
+	    candidates.addAll(bootstrapContext.buildScenarioFileCandidates(path));
 	}
 
 	candidates.add(Paths.get("src", "main", "resources", path));
@@ -86,9 +108,14 @@ public class SmallvilleConfig {
 	return inputStream;
     }
 
-	private static boolean isDefaultScenarioPath(String path) {
-	    return "config.yaml".equals(path) || "simulation.yaml".equals(path);
-	}
+    private static boolean isScenarioBootstrapFile(String path) {
+	return "config.yaml".equals(path) || "simulation.yaml".equals(path);
+    }
+
+    @SuppressWarnings("unused")
+    private static boolean isDefaultScenarioPath(String path) {
+	return isScenarioBootstrapFile(path);
+    }
 
     private static JsonNode loadJsonFile(String file) {
 	ObjectMapper mapper = new ObjectMapper();

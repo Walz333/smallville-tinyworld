@@ -104,7 +104,12 @@ Write-Host "Launching clean tiny-world host from $runtimeRoot on port $Port"
 
 Push-Location $runtimeRoot
 try {
-  & $toolchain.Java '-jar' $jarPath.FullName '--port' $Port '--config-root' $scenarioDir
+  & $toolchain.Java '-jar' $jarPath.FullName `
+    '--port' $Port `
+    '--scenario-id' 'tiny-world' `
+    '--config-root' $scenarioDir `
+    '--runtime-root' $runtimeRoot `
+    '--governance-mode' 'local'
 }
 finally {
   Pop-Location

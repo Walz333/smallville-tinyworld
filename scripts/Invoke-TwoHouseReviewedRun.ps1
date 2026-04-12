@@ -1092,6 +1092,7 @@ $scenarioDir = Join-Path $resolvedRepoRoot 'scenarios\two-house-garden-v1'
 $scenarioConfigPath = Join-Path $scenarioDir 'config.yaml'
 $scenarioSimulationPath = Join-Path $scenarioDir 'simulation.yaml'
 $outputRoot = Join-Path $resolvedRepoRoot ("runs\{0}" -f $RunId)
+$runtimeRoot = Join-Path $outputRoot 'runtime'
 $failureSummaryPath = Join-Path $outputRoot 'failure_summary.md'
 $manifestPath = Join-Path $outputRoot 'manifest.yaml'
 $proposalReviewPath = Join-Path $outputRoot 'proposal_review.md'
@@ -1162,6 +1163,7 @@ try {
   }
 
   New-Item -ItemType Directory -Path $outputRoot -Force | Out-Null
+  New-Item -ItemType Directory -Path $runtimeRoot -Force | Out-Null
   New-Item -ItemType Directory -Path $scenarioLogsDir -Force | Out-Null
 
   if ($MavenRepoLocal) {
@@ -1237,12 +1239,12 @@ try {
   $jarHash = (Get-FileHash -Path $jarPath.FullName -Algorithm SHA256).Hash
   $apiPath = Get-ConfigScalarValue -Path $scenarioConfigPath -Key 'apiPath'
   $configuredModel = Get-ConfigScalarValue -Path $scenarioConfigPath -Key 'model'
-  $launchCommand = 'Push-Location "{0}"; & "{1}" -jar "{2}" --port {3}' -f $scenarioDir, $toolchain.Java, $jarPath.FullName, $Port
+  $launchCommand = 'Push-Location "{0}"; & "{1}" -jar "{2}" --port {3} --scenario-id two-house-garden-v1 --config-root "{4}" --runtime-root "{5}" --governance-mode governed' -f $runtimeRoot, $toolchain.Java, $jarPath.FullName, $Port, $scenarioDir, $runtimeRoot
   $baseUri = "http://127.0.0.1:$Port"
 
   $currentStep = 'start primary server'
   $knownLogsBeforeStart = @(Get-ChildItem -Path $scenarioLogsDir -Filter 'logfile_*.log' -File -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
-  $startupProcess = Start-Process -FilePath $toolchain.Java -ArgumentList @('-jar', $jarPath.FullName, '--port', "$Port") -WorkingDirectory $scenarioDir -RedirectStandardOutput $startupStdoutPath -RedirectStandardError $startupStderrPath -PassThru
+  $startupProcess = Start-Process -FilePath $toolchain.Java -ArgumentList @('-jar', $jarPath.FullName, '--port', "$Port", '--scenario-id', 'two-house-garden-v1', '--config-root', $scenarioDir, '--runtime-root', $runtimeRoot, '--governance-mode', 'governed') -WorkingDirectory $runtimeRoot -RedirectStandardOutput $startupStdoutPath -RedirectStandardError $startupStderrPath -PassThru
   $startupHealth = Wait-ForServerHealthy -Process $startupProcess -BaseUri $baseUri -SoftTimeoutSec $startupSoftTimeoutSec -HardTimeoutSec $startupHardTimeoutSec
   Start-Sleep -Seconds 1
   $startupScenarioLog = Get-NewScenarioLogPath -LogDirectory $scenarioLogsDir -KnownPaths $knownLogsBeforeStart
@@ -1444,7 +1446,7 @@ try {
 
   $currentStep = 'restart server for cold capture'
   $knownLogsBeforeRestart = @(Get-ChildItem -Path $scenarioLogsDir -Filter 'logfile_*.log' -File -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
-  $restartProcess = Start-Process -FilePath $toolchain.Java -ArgumentList @('-jar', $jarPath.FullName, '--port', "$Port") -WorkingDirectory $scenarioDir -RedirectStandardOutput $restartStdoutPath -RedirectStandardError $restartStderrPath -PassThru
+  $restartProcess = Start-Process -FilePath $toolchain.Java -ArgumentList @('-jar', $jarPath.FullName, '--port', "$Port", '--scenario-id', 'two-house-garden-v1', '--config-root', $scenarioDir, '--runtime-root', $runtimeRoot, '--governance-mode', 'governed') -WorkingDirectory $runtimeRoot -RedirectStandardOutput $restartStdoutPath -RedirectStandardError $restartStderrPath -PassThru
   $restartHealth = Wait-ForServerHealthy -Process $restartProcess -BaseUri $baseUri -SoftTimeoutSec $startupSoftTimeoutSec -HardTimeoutSec $startupHardTimeoutSec
   Start-Sleep -Seconds 1
   $restartScenarioLog = Get-NewScenarioLogPath -LogDirectory $scenarioLogsDir -KnownPaths $knownLogsBeforeRestart

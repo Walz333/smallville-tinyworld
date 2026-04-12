@@ -23,6 +23,26 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+function Set-YamlScalar {
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Content,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Key,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Value
+    )
+
+    $pattern = "(?m)^$([regex]::Escape($Key))\s*:\s*.*$"
+    if ($Content -match $pattern) {
+        return [regex]::Replace($Content, $pattern, "$Key: $Value")
+    }
+
+    return ($Content.TrimEnd() + [Environment]::NewLine + "$Key: $Value" + [Environment]::NewLine)
+}
+
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot '..')
 $smallvilleDir = Join-Path $repoRoot 'smallville'
 
@@ -55,20 +75,24 @@ if (-not (Test-Path -LiteralPath $runtimeRoot)) {
     New-Item -ItemType Directory -Path $runtimeRoot -Force | Out-Null
 }
 
-# Write offline config overlay
-$configOverlay = @{
-    offlineMode = $true
-    loopbackOnly = $true
-} | ConvertTo-Json
+$scenarioName = Split-Path -Leaf $ScenarioDir
+$configRoot = Join-Path $runtimeRoot 'offline-config'
+New-Item -ItemType Directory -Force -Path $configRoot | Out-Null
 
-$configPath = Join-Path $runtimeRoot 'offline-config.json'
-$configOverlay | Set-Content -Path $configPath -Encoding UTF8
+$configText = Get-Content (Join-Path $ScenarioDir 'config.yaml') -Raw
+$configText = Set-YamlScalar -Content $configText -Key 'askShadowBridgeEnabled' -Value 'false'
+$configText = Set-YamlScalar -Content $configText -Key 'offlineMode' -Value 'true'
+$configText = Set-YamlScalar -Content $configText -Key 'loopbackOnly' -Value 'true'
+
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+[System.IO.File]::WriteAllText((Join-Path $configRoot 'config.yaml'), $configText, $utf8NoBom)
+Copy-Item (Join-Path $ScenarioDir 'simulation.yaml') (Join-Path $configRoot 'simulation.yaml') -Force
 
 Write-Host "Starting SmallVille in offline mode"
 Write-Host "  Port:         $Port"
 Write-Host "  Scenario:     $ScenarioDir"
 Write-Host "  Runtime root: $runtimeRoot"
-Write-Host "  Config:       $configPath"
+Write-Host "  Config root:  $configRoot"
 Write-Host ""
 
 # Find java
@@ -78,4 +102,9 @@ $java = if ($env:JAVA_HOME) {
     'java'
 }
 
-& $java -jar $jarPath.FullName --port $Port
+& $java -jar $jarPath.FullName `
+    --port $Port `
+    --scenario-id $scenarioName `
+    --config-root $configRoot `
+    --runtime-root $runtimeRoot `
+    --governance-mode local

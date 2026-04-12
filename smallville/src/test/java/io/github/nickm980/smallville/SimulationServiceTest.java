@@ -57,6 +57,7 @@ public class SimulationServiceTest {
 
     @BeforeEach
     public void setUp() {
+	TestBootstrapSupport.useScenario("two-house-garden-v1");
 	llm = Mockito.mock(ChatGPT.class);
 	Mockito.when(llm.sendChat(Mockito.any(), Mockito.anyDouble())).thenReturn("result");
 	world = new World();

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Method;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import io.github.nickm980.smallville.config.GeneralConfig;
@@ -14,6 +15,11 @@ import io.github.nickm980.smallville.config.prompts.Prompts;
 import io.github.nickm980.smallville.config.simulation.SimulationFile;
 
 public class SmallvilleConfigTest {
+
+    @BeforeEach
+    public void setUp() {
+	TestBootstrapSupport.useScenario("two-house-garden-v1");
+    }
 
     @Test
     public void test_default_scenario_path_gate_only_applies_to_config_and_simulation() throws Exception {
@@ -26,7 +32,7 @@ public class SmallvilleConfigTest {
     }
 
     @Test
-    public void test_repo_default_config_and_simulation_prefer_two_house_scenario_files() {
+    public void test_explicit_scenario_selection_loads_two_house_scenario_files() {
 	GeneralConfig config = SmallvilleConfig.loadYamlFile("config.yaml", GeneralConfig.class);
 	SimulationFile simulation = SmallvilleConfig.loadYamlFile("simulation.yaml", SimulationFile.class);
 

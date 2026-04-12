@@ -23,15 +23,17 @@ if (-not $jarPath) {
 }
 
 $scenarioDir = Join-Path $toolchain.RepoRoot 'scenarios\tiny-world'
+$runtimeRoot = Join-Path $toolchain.RepoRoot '.smallville-runtime\tiny-world'
 
 if (-not (Test-Path (Join-Path $scenarioDir 'config.yaml'))) {
   throw "Tiny world config not found in $scenarioDir"
 }
 
-Push-Location $scenarioDir
-try {
-  & $toolchain.Java '-jar' $jarPath.FullName '--port' $Port
-}
-finally {
-  Pop-Location
-}
+New-Item -ItemType Directory -Force -Path $runtimeRoot | Out-Null
+
+& $toolchain.Java '-jar' $jarPath.FullName `
+  '--port' $Port `
+  '--scenario-id' 'tiny-world' `
+  '--config-root' $scenarioDir `
+  '--runtime-root' $runtimeRoot `
+  '--governance-mode' 'local'

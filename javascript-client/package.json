@@ -18,9 +18,9 @@
   ],
   "author": "nickm980",
   "license": "MIT",
-  "repository": "https://github.com/nickm980/smallville.git",
-  "bugs": "https://github.com/nickm980/smallville/issues",
-  "homepage": "https://nickm980.github.io/your-package",
+  "repository": "https://github.com/Walz333/smallville-tinyworld.git",
+  "bugs": "https://github.com/Walz333/smallville-tinyworld/issues",
+  "homepage": "https://github.com/Walz333/smallville-tinyworld",
   "devDependencies": {
     "@types/jest": "^29.5.1",
     "babel-loader": "^9.1.2",

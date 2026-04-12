@@ -33,6 +33,7 @@ public class LedgerExportIntegrationTest {
 
     @BeforeEach
     public void setUp() {
+	TestBootstrapSupport.useScenario("two-house-garden-v1");
 	ChatGPT llm = Mockito.mock(ChatGPT.class);
 	Mockito.when(llm.sendChat(Mockito.any(), Mockito.anyDouble())).thenReturn("result");
 	world = new World();

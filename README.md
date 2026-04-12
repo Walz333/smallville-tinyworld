@@ -1,8 +1,8 @@
-# Smallville — Governed Generative-Agent Simulation [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/nickm980/towny/blob/main/LICENSE) [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/nickm980/smallville/issues)
+# Smallville — Governed Generative-Agent Simulation [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Walz333/smallville-tinyworld/blob/main/LICENSE) [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/Walz333/smallville-tinyworld/issues)
 
 > A governance-first Smallville fork for live world-building, proposal-safe simulation control, and intelligence-engine bootstrapping.
 
-**Status:** experimental · active · governance-first fork of [nickm980/smallville](https://github.com/nickm980/smallville)
+**Status:** experimental · active · governance-first fork of [Walz333/smallville-tinyworld](https://github.com/Walz333/smallville-tinyworld)
 
 ---
 
@@ -177,7 +177,7 @@ See [CUSTOMIZE.md](CUSTOMIZE.md) for full customization entry points.
 
 ## Research lineage
 
-This project builds on the ideas in [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/pdf/2304.03442.pdf) (Park et al., 2023). Original tileset by LimeZu. Upstream repository: [nickm980/smallville](https://github.com/nickm980/smallville).
+This project builds on the ideas in [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/pdf/2304.03442.pdf) (Park et al., 2023). Original tileset by LimeZu. Local fork repository: [Walz333/smallville-tinyworld](https://github.com/Walz333/smallville-tinyworld).
 
 ## Community
 

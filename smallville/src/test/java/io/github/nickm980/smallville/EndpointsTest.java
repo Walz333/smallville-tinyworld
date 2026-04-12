@@ -37,6 +37,7 @@ public class EndpointsTest {
 
     @BeforeEach
     public void setUp() {
+	TestBootstrapSupport.useScenario("two-house-garden-v1");
 	ChatGPT llm = Mockito.mock(ChatGPT.class);
 	Mockito.when(llm.sendChat(Mockito.any(), Mockito.anyDouble())).thenReturn("result");
 	smallvilleServer = new SmallvilleServer(new Analytics(), llm, new World());
