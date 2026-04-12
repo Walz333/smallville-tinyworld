@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,6 +46,9 @@ import io.github.nickm980.smallville.api.v1.AskShadowBridgeClient;
 import io.github.nickm980.smallville.prompts.PromptRequest;
 import io.github.nickm980.smallville.prompts.Prompts;
 import io.github.nickm980.smallville.prompts.dto.CurrentActivity;
+import io.github.nickm980.smallville.config.BootstrapContext;
+import io.github.nickm980.smallville.config.SmallvilleConfig;
+import io.github.nickm980.smallville.memory.ledger.MemoryJournalWriter;
 import io.github.nickm980.smallville.update.UpdateConversation;
 import io.github.nickm980.smallville.update.UpdateCurrentActivity;
 import io.github.nickm980.smallville.update.UpdateInfo;
@@ -184,6 +189,21 @@ public class SimulationServiceTest {
 	    new ObjectMapper().writeValueAsString(service.getWorldSnapshot());
 	});
 	assertEquals("06:00-09:30", service.getWorldSnapshot().getDailyRhythm().getBreakfast());
+    }
+
+    @Test
+    public void test_memory_journal_uses_explicit_runtime_root() throws Exception {
+	Path runtimeRoot = Files.createTempDirectory("smallville-runtime-root-");
+	SmallvilleConfig.configureBootstrap(BootstrapContext.create("tiny-world", null, runtimeRoot, "local"));
+
+	SimulationService localService = new SimulationService(llm, new World());
+	Field journalWriterField = SimulationService.class.getDeclaredField("journalWriter");
+	journalWriterField.setAccessible(true);
+
+	MemoryJournalWriter journalWriter = (MemoryJournalWriter) journalWriterField.get(localService);
+	assertEquals(runtimeRoot.resolve(".smallville-memory").toAbsolutePath().normalize(), journalWriter.getRootPath());
+
+	TestBootstrapSupport.useScenario("two-house-garden-v1");
     }
 
     @Test

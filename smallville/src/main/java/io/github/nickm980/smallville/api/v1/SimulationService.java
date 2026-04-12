@@ -130,7 +130,7 @@ public class SimulationService {
 	this.askShadowBridgeClient = askShadowBridgeClient == null
 	    ? AskShadowBridgeClient.fromRuntimeSettings(this.runtimeSettings)
 	    : askShadowBridgeClient;
-	this.journalWriter = new MemoryJournalWriter(".smallville-memory");
+	this.journalWriter = new MemoryJournalWriter(SmallvilleConfig.getBootstrapContext().getMemoryRoot());
 	this.dreamingService = new DreamingService(journalWriter);
 	this.ponderService = new PonderService(journalWriter);
 	this.recallService = new RecallService(journalWriter);

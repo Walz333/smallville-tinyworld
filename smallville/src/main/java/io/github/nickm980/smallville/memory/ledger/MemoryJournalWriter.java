@@ -47,6 +47,10 @@ public class MemoryJournalWriter {
 	this.mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
+    public Path getRootPath() {
+	return rootPath;
+    }
+
     // --- Agent directory ---
 
     private Path agentDir(String agentName) {
