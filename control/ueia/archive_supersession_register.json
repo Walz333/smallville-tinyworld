@@ -1,0 +1,26 @@
+[
+  {
+    "recordId": "ARC-001",
+    "target": "app/page.tsx interview-led root",
+    "action": "superseded",
+    "replacement": "Control Room surface",
+    "timestamp": "2026-05-12T16:20:00Z",
+    "rationale": "Root route must govern UEIA control state rather than a legacy interview loop."
+  },
+  {
+    "recordId": "ARC-002",
+    "target": "app/world/* legacy world console",
+    "action": "archived",
+    "replacement": "Projects, Services, Evidence, Session State surfaces",
+    "timestamp": "2026-05-12T16:21:00Z",
+    "rationale": "Legacy world-tuning and import flows do not match UEIA v0.2 control posture."
+  },
+  {
+    "recordId": "ARC-003",
+    "target": "lib/smallville.ts transport bindings",
+    "action": "superseded",
+    "replacement": "control/ueia/*.json plus dashboard/lib/ueia-schema.ts",
+    "timestamp": "2026-05-12T16:22:00Z",
+    "rationale": "The local-first scaffold now depends on readable UEIA control files rather than SmallVille HTTP endpoints."
+  }
+]

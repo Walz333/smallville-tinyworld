@@ -75,6 +75,22 @@ public class LedgerExportIntegrationTest {
     }
 
     @Test
+    public void GET_ledger_export_reports_truthful_runtime_context() {
+	JavalinTest.test(app, (server, client) -> {
+	    Response response = client.get("/world/ledger/export");
+	    JSONObject body = new JSONObject(response.body().string());
+	    JSONObject bootstrap = body.getJSONObject("bootstrap");
+	    JSONObject world = body.getJSONObject("world");
+	    JSONObject runtime = world.getJSONObject("runtime");
+
+	    assertEquals("two-house-garden-v1", body.getString("scenario"));
+	    assertEquals("two-house-garden-v1", runtime.getString("scenarioId"));
+	    assertTrue(bootstrap.getString("runtimeRoot").length() > 0);
+	    assertTrue(bootstrap.getString("memoryRoot").endsWith(".smallville-memory"));
+	});
+    }
+
+    @Test
     public void GET_ledger_export_includes_governance_policy_keys() {
 	JavalinTest.test(app, (server, client) -> {
 	    Response response = client.get("/world/ledger/export");
@@ -95,6 +111,19 @@ public class LedgerExportIntegrationTest {
 
 	    assertNotNull(offlinePolicy.get("offlineMode"));
 	    assertNotNull(offlinePolicy.get("loopbackOnly"));
+	});
+    }
+
+    @Test
+    public void GET_world_includes_evening_wind_and_runtime_context() {
+	JavalinTest.test(app, (server, client) -> {
+	    Response response = client.get("/world");
+	    JSONObject body = new JSONObject(response.body().string());
+	    JSONObject dailyRhythm = body.getJSONObject("dailyRhythm");
+	    JSONObject runtime = body.getJSONObject("runtime");
+
+	    assertEquals("19:30-21:30", dailyRhythm.getString("eveningWind"));
+	    assertEquals("two-house-garden-v1", runtime.getString("scenarioId"));
 	});
     }
 }

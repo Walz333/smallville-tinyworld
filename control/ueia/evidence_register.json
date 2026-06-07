@@ -1,0 +1,32 @@
+[
+  {
+    "evidenceId": "EVD-001",
+    "projectId": "NB-PJT-001",
+    "title": "Legacy route inventory completed",
+    "confidence": "high",
+    "source": "local file audit",
+    "status": "confirmed",
+    "recordedAt": "2026-05-12T16:01:00Z",
+    "note": "Confirmed obsolete routes: analytics, locations, world, and interview-driven root."
+  },
+  {
+    "evidenceId": "EVD-002",
+    "projectId": "NB-PJT-001",
+    "title": "Terminology conflict identified",
+    "confidence": "high",
+    "source": "route and component labels",
+    "status": "confirmed",
+    "recordedAt": "2026-05-12T16:04:00Z",
+    "note": "Old labels repeatedly reflected role-framed simulation administration rather than control-folder governance."
+  },
+  {
+    "evidenceId": "EVD-003",
+    "projectId": "NB-PJT-002",
+    "title": "Local schema replacement drafted",
+    "confidence": "medium",
+    "source": "seeded UEIA schema definitions",
+    "status": "review",
+    "recordedAt": "2026-05-12T16:12:00Z",
+    "note": "Schema names now align with control_state, packet, service_activation, and archive registers."
+  }
+]

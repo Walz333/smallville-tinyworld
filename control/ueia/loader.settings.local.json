@@ -1,0 +1,14 @@
+{
+  "manifestId": "ueia-loader-local-v0.2",
+  "controlRoot": "control/ueia",
+  "dashboardRoot": "dashboard",
+  "startupSurface": "Settings / Loader",
+  "launchStatusFile": "control/ueia/launch_status.json",
+  "devServerUrl": "http://127.0.0.1:3000",
+  "validationMode": "strict-local",
+  "notes": [
+    "Load control registry files before rendering secondary routes.",
+    "Treat malformed or missing control files as launch-status affecting issues.",
+    "Keep the dashboard local-first and read-only until an explicit write lane is approved."
+  ]
+}

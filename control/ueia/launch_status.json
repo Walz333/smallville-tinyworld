@@ -1,0 +1,45 @@
+{
+  "launchId": "UEIA-LAUNCH-20260513-DEGRADED",
+  "environment": "local",
+  "status": "degraded",
+  "mode": "control-console",
+  "updatedAt": "2026-05-13T11:40:15.875Z",
+  "command": "npm.cmd run dev",
+  "workingDirectory": "C:\\SmallVille\\dashboard",
+  "checks": [
+    {
+      "checkId": "registry-files",
+      "label": "Control registry files",
+      "status": "pass",
+      "detail": "Control, packet, evidence, session, archive, loader, and local settings files are present."
+    },
+    {
+      "checkId": "dashboard-build",
+      "label": "Dashboard build",
+      "status": "pass",
+      "detail": "Next.js build artifact is present under dashboard/.next/BUILD_ID."
+    },
+    {
+      "checkId": "dashboard-runtime",
+      "label": "Dashboard runtime",
+      "status": "pending",
+      "detail": "Dashboard is not currently reachable on http://127.0.0.1:3000. fetch failed"
+    },
+    {
+      "checkId": "legacy-routes",
+      "label": "Legacy route retirement",
+      "status": "pass",
+      "detail": "Obsolete analytics, locations, and world route trees are absent from the dashboard app surface."
+    },
+    {
+      "checkId": "write-lane",
+      "label": "Write lane posture",
+      "status": "warn",
+      "detail": "The control console is read-only; no approved local editing workflow exists yet."
+    }
+  ],
+  "notes": [
+    "Launch status is generated from local registry presence, dashboard build artifacts, runtime reachability, and retired route checks.",
+    "Warnings and failures should surface in the control room, launch, and settings routes without breaking startup."
+  ]
+}

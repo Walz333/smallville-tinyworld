@@ -141,6 +141,11 @@ public final class SimulationController {
 	ctx.json(service.getWorldSnapshot());
     }
 
+    @Get("/runtime")
+    public void getRuntime(Context ctx) {
+	ctx.json(service.getRuntimeContext());
+    }
+
     @Get("/world/proposals")
     public void getWorldProposals(Context ctx) {
 	ctx.json(Map.of("proposals", service.getWorldProposals()));

@@ -1,0 +1,29 @@
+[
+  {
+    "entryId": "SES-2026-0512-01",
+    "phase": "cutover",
+    "operator": "Northbridge Control",
+    "state": "open",
+    "timestamp": "2026-05-12T16:14:00Z",
+    "summary": "UEIA v0.2 scaffold installation in progress.",
+    "nextAction": "Run local build and verify route integrity."
+  },
+  {
+    "entryId": "SES-2026-0512-00",
+    "phase": "audit",
+    "operator": "Northbridge Control",
+    "state": "closed",
+    "timestamp": "2026-05-12T15:58:00Z",
+    "summary": "Legacy route components classified for deletion or supersession.",
+    "nextAction": "Publish archive record and replace data layer."
+  },
+  {
+    "entryId": "SES-2026-0511-09",
+    "phase": "handover",
+    "operator": "Operations Ledger",
+    "state": "watch",
+    "timestamp": "2026-05-11T20:45:00Z",
+    "summary": "Awaiting alignment between local UI shell and control-folder direction.",
+    "nextAction": "Confirm loader behaviour and archive posture."
+  }
+]

@@ -189,6 +189,8 @@ public class SimulationServiceTest {
 	    new ObjectMapper().writeValueAsString(service.getWorldSnapshot());
 	});
 	assertEquals("06:00-09:30", service.getWorldSnapshot().getDailyRhythm().getBreakfast());
+	assertEquals("19:30-21:30", service.getWorldSnapshot().getDailyRhythm().getEveningWind());
+	assertEquals("two-house-garden-v1", service.getWorldSnapshot().getRuntime().getScenarioId());
     }
 
     @Test

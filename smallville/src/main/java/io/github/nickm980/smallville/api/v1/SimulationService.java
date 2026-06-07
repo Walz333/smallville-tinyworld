@@ -35,10 +35,12 @@ import io.github.nickm980.smallville.api.v1.dto.LocationStateResponse;
 import io.github.nickm980.smallville.api.v1.dto.MemoryResponse;
 import io.github.nickm980.smallville.api.v1.dto.ModelMapper;
 import io.github.nickm980.smallville.api.v1.dto.ModelsResponse;
+import io.github.nickm980.smallville.api.v1.dto.RuntimeContextResponse;
 import io.github.nickm980.smallville.api.v1.dto.SetAgentModelRequest;
 import io.github.nickm980.smallville.api.v1.dto.SetDefaultModelRequest;
 import io.github.nickm980.smallville.api.v1.dto.SetTimestepRequest;
 import io.github.nickm980.smallville.api.v1.dto.WorldSnapshotResponse;
+import io.github.nickm980.smallville.config.BootstrapContext;
 import io.github.nickm980.smallville.config.SmallvilleConfig;
 import io.github.nickm980.smallville.config.simulation.SimulationFile;
 import io.github.nickm980.smallville.config.simulation.SimulationFile.AgentSeed;
@@ -676,6 +678,7 @@ public class SimulationService {
 	snapshot.setStep((int) SimulationTime.getStepDurationInMinutes());
 	snapshot.setTick(progress);
 	snapshot.setTime(SimulationTime.now().format(DateTimeFormatter.ofPattern(SmallvilleConfig.getConfig().getTimeFormat())));
+	snapshot.setRuntime(getRuntimeContext());
 	snapshot.setLocations(world.getLocations().stream().sorted(Comparator.comparing(Location::getFullPath)).map(this::toWorldLocation).collect(Collectors.toList()));
 	snapshot.setAgents(world.getAgents().stream().sorted(Comparator.comparing(Agent::getFullName)).map(this::toWorldAgent).collect(Collectors.toList()));
 	snapshot.setConversations(getConversations());
@@ -698,7 +701,21 @@ public class SimulationService {
     public LedgerExportResponse getLedgerExport() {
 	LedgerExportResponse response = new LedgerExportResponse();
 	response.setGeneratedAtUtc(java.time.Instant.now().toString());
-	response.setScenario(simulationSeed != null ? SmallvilleConfig.getConfig().getModel() : "unknown");
+	RuntimeContextResponse runtimeContext = getRuntimeContext();
+	response.setScenario(runtimeContext.getScenarioId().isBlank() ? "unknown" : runtimeContext.getScenarioId());
+	response.setBootstrap(Map.of(
+	    "scenarioId", runtimeContext.getScenarioId(),
+	    "configRoot", runtimeContext.getConfigRoot(),
+	    "runtimeRoot", runtimeContext.getRuntimeRoot(),
+	    "memoryRoot", runtimeContext.getMemoryRoot(),
+	    "governanceMode", runtimeContext.getGovernanceMode(),
+	    "operatorReadOnly", runtimeContext.isOperatorReadOnly(),
+	    "simulationFileEnabled", runtimeContext.isSimulationFileEnabled(),
+	    "seededLocationCount", simulationSeed != null && simulationSeed.getWorld() != null && simulationSeed.getWorld().getLocations() != null
+		? simulationSeed.getWorld().getLocations().size()
+		: 0,
+	    "seededAgentCount", simulationSeed != null && simulationSeed.getAgents() != null ? simulationSeed.getAgents().size() : 0
+	));
 	response.setWorld(getWorldSnapshot());
 
 	// Full unwindowed proposal history
@@ -719,14 +736,32 @@ public class SimulationService {
 
 	// Offline policy and governance policy summaries
 	response.setOfflinePolicy(Map.of(
-	    "offlineMode", false,
-	    "loopbackOnly", false
+	    "offlineMode", runtimeSettings.isOfflineMode(),
+	    "loopbackOnly", runtimeSettings.isLoopbackOnly(),
+	    "askShadowBridgeEnabled", runtimeSettings.isAskShadowBridgeEnabled()
 	));
 	response.setGovernancePolicy(Map.of(
 	    "proposalTypes", new ArrayList<>(ALLOWED_PROPOSAL_TYPES),
-	    "pendingStatuses", new ArrayList<>(PENDING_PROPOSAL_STATUSES)
+	    "pendingStatuses", new ArrayList<>(PENDING_PROPOSAL_STATUSES),
+	    "mode", runtimeContext.getGovernanceMode(),
+	    "operatorReadOnly", runtimeContext.isOperatorReadOnly()
 	));
 
+	return response;
+    }
+
+    public RuntimeContextResponse getRuntimeContext() {
+	BootstrapContext bootstrapContext = SmallvilleConfig.getBootstrapContext();
+	RuntimeContextResponse response = new RuntimeContextResponse();
+	response.setScenarioId(bootstrapContext.getScenarioId());
+	response.setConfigRoot(bootstrapContext.getConfigRoot().toString());
+	response.setRuntimeRoot(bootstrapContext.getRuntimeRoot().toString());
+	response.setMemoryRoot(bootstrapContext.getMemoryRoot().toString());
+	response.setGovernanceMode(bootstrapContext.getGovernanceMode());
+	response.setOperatorReadOnly(bootstrapContext.isOperatorReadOnly());
+	response.setSimulationFileEnabled(SmallvilleConfig.getConfig().isSimulationFile());
+	response.setOfflineMode(runtimeSettings.isOfflineMode());
+	response.setLoopbackOnly(runtimeSettings.isLoopbackOnly());
 	return response;
     }
 
@@ -842,6 +877,7 @@ public class SimulationService {
 	response.setDinner(rhythm.getDinner());
 	response.setMorningTea(rhythm.getMorningTea());
 	response.setAfternoonTea(rhythm.getAfternoonTea());
+	response.setEveningWind(rhythm.getEveningWind());
 	response.setSnack(rhythm.getSnack());
 	return response;
     }

@@ -8,11 +8,11 @@ def test_world_packet_validates(sidecar_packets, sidecar_validator):
     )
 
 
-def test_world_packet_supplements_evening_wind_from_simulation(sidecar_packets):
+def test_world_packet_preserves_evening_wind_without_sidecar_compensation(sidecar_packets):
     packet = sidecar_packets["world"]
 
-    assert packet["dailyRhythmRuntime"]["eveningWind"] is None
+    assert packet["dailyRhythmRuntime"]["eveningWind"] == "19:30-21:30"
     assert packet["dailyRhythmScenario"]["eveningWind"] == "19:30-21:30"
     assert packet["dailyRhythmMerged"]["eveningWind"] == "19:30-21:30"
-    assert packet["dailyRhythmSupplementedFields"] == ["eveningWind"]
+    assert packet["dailyRhythmSupplementedFields"] == []
     assert packet["worldSnapshot"]["pendingProposalCount"] == 0

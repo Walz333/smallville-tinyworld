@@ -1,0 +1,42 @@
+[
+  {
+    "packetId": "PKT-2026-0512-01",
+    "direction": "internal",
+    "channel": "control-room",
+    "subject": "UI route supersession notice",
+    "status": "ready",
+    "projectId": "NB-PJT-001",
+    "recordedAt": "2026-05-12T16:08:00Z",
+    "disposition": "Ready for local build validation and route verification."
+  },
+  {
+    "packetId": "PKT-2026-0512-02",
+    "direction": "inbound",
+    "channel": "archive-register",
+    "subject": "Legacy page inventory",
+    "status": "queued",
+    "projectId": "NB-PJT-003",
+    "recordedAt": "2026-05-12T16:06:00Z",
+    "disposition": "Awaiting confirmation of final supersession records."
+  },
+  {
+    "packetId": "PKT-2026-0512-03",
+    "direction": "outbound",
+    "channel": "service-layer",
+    "subject": "Control-schema seed data publish",
+    "status": "held",
+    "projectId": "NB-PJT-002",
+    "recordedAt": "2026-05-12T15:56:00Z",
+    "disposition": "Hold until local interfaces stabilise and schema names are final."
+  },
+  {
+    "packetId": "PKT-2026-0511-07",
+    "direction": "internal",
+    "channel": "session-log",
+    "subject": "Handover checkpoint",
+    "status": "closed",
+    "projectId": "NB-PJT-002",
+    "recordedAt": "2026-05-11T20:40:00Z",
+    "disposition": "Logged as prior operator context and retained for audit."
+  }
+]

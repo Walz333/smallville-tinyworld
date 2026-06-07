@@ -1,0 +1,42 @@
+[
+  {
+    "serviceId": "SVC-CTL",
+    "label": "Control State Surface",
+    "layer": "governance",
+    "state": "active",
+    "startupMode": "boot-on-load",
+    "auditSource": "control_state",
+    "lastChanged": "2026-05-12T16:02:00Z",
+    "note": "Primary landing surface and route authority."
+  },
+  {
+    "serviceId": "SVC-PKT",
+    "label": "Packet Exchange Register",
+    "layer": "operations",
+    "state": "active",
+    "startupMode": "boot-on-load",
+    "auditSource": "packet",
+    "lastChanged": "2026-05-12T16:03:00Z",
+    "note": "Tracks packet posture without invoking legacy messaging metaphors."
+  },
+  {
+    "serviceId": "SVC-EVD",
+    "label": "Evidence Confidence Register",
+    "layer": "assurance",
+    "state": "restricted",
+    "startupMode": "manual release",
+    "auditSource": "evidence_register_entry",
+    "lastChanged": "2026-05-12T15:55:00Z",
+    "note": "Evidence remains local and review-led before service activation changes."
+  },
+  {
+    "serviceId": "SVC-ARC",
+    "label": "Archive / Supersession Register",
+    "layer": "archive",
+    "state": "standby",
+    "startupMode": "read-on-demand",
+    "auditSource": "archive_supersession_record",
+    "lastChanged": "2026-05-12T15:42:00Z",
+    "note": "Used to document legacy retirements and retained structures."
+  }
+]

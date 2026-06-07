@@ -1,3 +1,46 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg: #09111c;
+  --bg-panel: rgba(9, 17, 28, 0.82);
+  --bg-panel-strong: rgba(15, 23, 36, 0.96);
+  --bg-soft: rgba(24, 35, 53, 0.72);
+  --border: rgba(126, 153, 188, 0.24);
+  --border-strong: rgba(149, 177, 212, 0.42);
+  --text: #ebf2fb;
+  --text-muted: #99a9bf;
+  --accent: #7dd3fc;
+  --accent-strong: #38bdf8;
+  --good: #4ade80;
+  --warn: #fbbf24;
+  --risk: #fb7185;
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 22%),
+    linear-gradient(180deg, #0a1422 0%, #081018 100%);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Segoe UI Variable", "Segoe UI", "IBM Plex Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: Consolas, "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.32);
+}

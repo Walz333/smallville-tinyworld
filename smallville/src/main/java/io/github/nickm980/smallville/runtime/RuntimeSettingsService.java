@@ -89,6 +89,14 @@ public class RuntimeSettingsService {
 	return config.getModelRouting();
     }
 
+    public boolean isOfflineMode() {
+	return config.isOfflineMode();
+    }
+
+    public boolean isLoopbackOnly() {
+	return config.isLoopbackOnly();
+    }
+
     public void setAgentModelOverride(String agentName, String model) {
 	if (agentName == null || agentName.isBlank()) {
 	    return;

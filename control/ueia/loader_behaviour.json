@@ -1,0 +1,18 @@
+{
+  "startupSurface": "Settings / Loader",
+  "bootMode": "local markdown-first bootstrap",
+  "manifestPath": "control/ueia/loader.settings.local",
+  "packetSource": "control/ueia/packets",
+  "stateLogPath": "control/ueia/session-state",
+  "startupChecks": [
+    "Load control_state snapshot before opening secondary routes.",
+    "Expose project_index and packet counts in the control room header.",
+    "Block legacy route references from the primary navigation.",
+    "Retain a supersession note for every deleted UI surface."
+  ],
+  "blockedActions": [
+    "No remote-only startup dependency is required.",
+    "No legacy import or interview loop is available in the control shell.",
+    "No hidden autonomy framing is allowed on the primary surface."
+  ]
+}

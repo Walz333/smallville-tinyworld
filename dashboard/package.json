@@ -3,30 +3,25 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && npm run ueia:launch-status",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "ueia:launch-status": "node ../scripts/generate-ueia-launch-status.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^1.7.15",
     "@heroicons/react": "^2.0.18",
-    "@tremor/react": "^3.2.6",
-    "@types/js-cookie": "^3.0.3",
     "@types/node": "20.3.0",
     "@types/react": "18.2.11",
     "@types/react-dom": "18.2.4",
     "autoprefixer": "^10.4.14",
     "eslint": "8.42.0",
     "eslint-config-next": "13.4.5",
-    "js-cookie": "^3.0.5",
     "next": "13.4.5",
     "postcss": "^8.4.24",
     "prettier": "^2.8.8",
-    "prop-types": "^15.8.1",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "server-only": "^0.0.1",
-    "smallville": "^1.0.3",
     "tailwindcss": "^3.3.2",
     "typescript": "5.1.3"
   },

@@ -8,6 +8,7 @@ public class WorldSnapshotResponse {
     private int step;
     private int tick;
     private String time;
+    private RuntimeContextResponse runtime = new RuntimeContextResponse();
     private WorldBuildRulesResponse worldBuilding = new WorldBuildRulesResponse();
     private DailyRhythmResponse dailyRhythm = new DailyRhythmResponse();
     private List<WorldLocationResponse> locations = new ArrayList<WorldLocationResponse>();
@@ -38,6 +39,14 @@ public class WorldSnapshotResponse {
 
     public void setTime(String time) {
 	this.time = time;
+    }
+
+    public RuntimeContextResponse getRuntime() {
+	return runtime;
+    }
+
+    public void setRuntime(RuntimeContextResponse runtime) {
+	this.runtime = runtime == null ? new RuntimeContextResponse() : runtime;
     }
 
     public WorldBuildRulesResponse getWorldBuilding() {
@@ -102,6 +111,7 @@ public class WorldSnapshotResponse {
 	private String dinner = "";
 	private String morningTea = "";
 	private String afternoonTea = "";
+	private String eveningWind = "";
 	private String snack = "";
 
 	public String getBreakfast() {
@@ -142,6 +152,14 @@ public class WorldSnapshotResponse {
 
 	public void setAfternoonTea(String afternoonTea) {
 	    this.afternoonTea = afternoonTea;
+	}
+
+	public String getEveningWind() {
+	    return eveningWind;
+	}
+
+	public void setEveningWind(String eveningWind) {
+	    this.eveningWind = eveningWind;
 	}
 
 	public String getSnack() {

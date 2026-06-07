@@ -1,0 +1,18 @@
+{
+  "authority": "Northbridge / UEIA",
+  "systemLabel": "UEIA v0.2 local control console",
+  "mode": "monitoring",
+  "startupSurface": "loader.settings.local",
+  "activeProjectCount": 3,
+  "packetQueueDepth": 4,
+  "serviceLayerState": "constrained active",
+  "evidenceThreshold": "medium-to-high confirmation before service escalation",
+  "sessionWindow": "current operator handover slice",
+  "archiveWindow": "v0.1 route-surface supersession",
+  "updatedAt": "2026-05-12T16:00:00Z",
+  "notes": [
+    "Local-first and markdown-first posture is enforced.",
+    "Project control is packet-driven rather than role-framed.",
+    "Legacy route terminology has been retired from the primary surface."
+  ]
+}
